@@ -12,17 +12,46 @@ export default function Skills() {
     ];
 
     return (
-        <section id="skills" className="w-full py-10 border-y border-(--color-accent)/20 mt-20 mb-20">
-            <div className="flex gap-8 items-center animate-scroll whitespace-nowrap">
-                {[...skills, ...skills].map((s, i) => (
-                    <div
-                        key={i}
-                        className="flex flex-col items-center justify-center gap-2 min-w-[100px] hover:scale-110 transition-transform"
-                    >
-                        <div className={`text-3xl ${s.color}`}>{s.icon}</div>
-                        <p className="text-md text-(--color-text)/70">{s.name}</p>
+        <section
+            id="skills"
+            className="w-full py-16 border-y border-[color:var(--color-accent)]/20 mt-20 mb-20"
+        >
+            <div className="max-w-6xl mx-auto px-6 text-center">
+                <h2 className="text-3xl md:text-4xl font-semibold mb-8 text-[color:var(--color-primary)]">
+                    Skills
+                </h2>
+
+                {/* ==== For small & medium screens (grid layout) ==== */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8 md:hidden">
+                    {skills.map((s, i) => (
+                        <div
+                            key={i}
+                            className="flex flex-col items-center justify-center gap-2 hover:scale-110 transition-transform"
+                        >
+                            <div className={`text-3xl ${s.color}`}>{s.icon}</div>
+                            <p className="text-sm sm:text-base text-[color:var(--color-text)]/70">
+                                {s.name}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+
+                {/* ==== For large screens (infinite scroll animation) ==== */}
+                <div className="hidden md:block overflow-hidden">
+                    <div className="flex gap-10 items-center animate-scroll whitespace-nowrap">
+                        {[...skills, ...skills].map((s, i) => (
+                            <div
+                                key={i}
+                                className="flex flex-col items-center justify-center gap-2 min-w-[120px] hover:scale-110 transition-transform"
+                            >
+                                <div className={`text-3xl ${s.color}`}>{s.icon}</div>
+                                <p className="text-base text-[color:var(--color-text)]/70">
+                                    {s.name}
+                                </p>
+                            </div>
+                        ))}
                     </div>
-                ))}
+                </div>
             </div>
         </section>
     );
