@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* ☀️ Light Theme */
+:root {
+  --color-bg: #ffffff;
+  --color-text: #0f172a;
+  --color-primary: #2563eb;
+  --color-secondary: #e2e8f0;
+  --color-accent: #1d4ed8;
+}
+
+/* 🌙 Dark Theme */
+.dark {
+  --color-bg: #0f172a;
+  --color-text: #f8fafc;
+  --color-primary: #60a5fa;
+  --color-secondary: #1e293b;
+  --color-accent: #3b82f6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-[var(--color-bg)] text-[var(--color-text)] font-sans transition-colors duration-500;
+}
+
+/* 🌀 Infinite scroll animation for skills */
+@keyframes scroll {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 15s linear infinite;
+}
+
+/* ✨ Glow animation for icons */
+@keyframes glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 15px var(--color-primary);
+  }
+
+  50% {
+    box-shadow: 0 0 30px var(--color-accent);
+  }
+}
+
+.glow {
+  animation: glow 2s infinite ease-in-out;
+}
+
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  box-shadow: 0 0 0px 1000px transparent inset !important;
+  -webkit-text-fill-color: var(--color-text) !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
